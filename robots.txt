@@ -1,0 +1,7 @@
+# robots.txt for Maruma Foundation Website (local/testing version)
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+
+# Allow search engines to index all pages
+Allow: /
