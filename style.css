@@ -1,0 +1,626 @@
+/* -----------------------------
+   1. RESET & BASE STYLES
+----------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9f8;
+  perspective: 1000px; /* for 3D transforms */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -----------------------------
+   2. NAVIGATION
+----------------------------- */
+nav {
+  position: sticky; /* stays at top on scroll */
+  top: 0;
+  background-color: #2E8B57;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 30px;
+  padding: 15px 0;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative; /* for pseudo-element underline */
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Pseudo-class: hover with underline animation */
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background-color: #FFD700;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a:focus::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #FFD700;
+  transform: scale(1.1);
+}
+
+/* -----------------------------
+   3. HEADER / HERO
+----------------------------- */
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(to right, #e6f2e6, #d0ecd0);
+  transform-style: preserve-3d;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: #2E8B57;
+  animation: fadeInUp 1s ease forwards;
+}
+
+header p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 20px auto 0 auto;
+  color: #555;
+  animation: fadeInUp 1.3s ease forwards;
+}
+
+/* 3D Animation keyframes */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) rotateX(30deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+/* -----------------------------
+   4. SECTIONS
+----------------------------- */
+main section {
+  padding: 50px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+main section h2 {
+  font-size: 2rem;
+  color: #2E8B57;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Pseudo-element for underline decoration */
+main section h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #2E8B57;
+  margin-top: 5px;
+  transition: width 0.3s ease;
+}
+
+main section h2:hover::after {
+  width: 100px;
+}
+
+main section p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* -----------------------------
+   5. PROGRAMS / FIGURES
+----------------------------- */
+.programs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  perspective: 1000px; /* for 3D hover */
+}
+
+figure {
+  text-align: center;
+  background-color: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  float: left; /* float demonstration */
+  width: 300px;
+}
+
+/* 3D Transform on hover */
+figure:hover {
+  transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+}
+
+figcaption {
+  margin-top: 10px;
+  font-style: italic;
+  color: #555;
+}
+
+/* -----------------------------
+   6. BUTTONS
+----------------------------- */
+.button {
+  display: inline-block;
+  background-color: #2E8B57;
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.button:hover {
+  background-color: #1f5f3d;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* -----------------------------
+   7. FORMS
+----------------------------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+form input, form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+form input:focus, form textarea:focus {
+  border-color: #2E8B57;
+  box-shadow: 0 0 10px rgba(46,139,87,0.3);
+  outline: none;
+}
+
+/* -----------------------------
+   8. FOOTER
+----------------------------- */
+footer {
+  background-color: #2E8B57;
+  color: #fff;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.2);
+}
+
+footer a {
+  color: #FFD700;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+}
+
+footer a:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+footer section h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #FFD700;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer ul li {
+  margin-bottom: 5px;
+}
+
+/* -----------------------------
+   9. STICKY / ABSOLUTE / FIXED EXAMPLES
+----------------------------- */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background: #2E8B57;
+  padding: 15px;
+  color: #fff;
+}
+
+
+
+.absolute-box {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #FFD700;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+.fixed-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2E8B57;
+  padding: 12px 20px;
+  border-radius: 15px;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* -----------------------------
+   10. FLOAT EXAMPLE
+----------------------------- */
+.float-left {
+  float: left;
+  margin-right: 20px;
+}
+
+.float-right {
+  float: right;
+  margin-left: 20px;
+}
+
+/* -----------------------------
+   11. ANIMATIONS
+----------------------------- */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px) rotateY(-20deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+  }
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* -----------------------------
+   12. RESPONSIVE MEDIA QUERIES
+----------------------------- */
+@media (max-width: 1024px) {
+  .programs {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  main section {
+    padding: 30px 15px;
+  }
+
+  .float-left, .float-right {
+    float: none;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .button {
+    padding: 10px 20px;
+  }
+}
+/* ------------------------------
+   GLOBAL RESET & BASE STYLES
+------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f4f9f4;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ------------------------------
+     HEADER / NAVIGATION
+------------------------------ */
+
+nav {
+  background: #2a702a;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+/* Pseudo-class */
+nav ul li a:hover {
+  background: #4caf50;
+  transform: scale(1.1);
+}
+
+/* ACTIVE PAGE */
+nav ul li a[aria-current="page"] {
+  background: #1e501e;
+}
+
+/* ------------------------------
+     HERO SECTION
+------------------------------ */
+
+.hero {
+  width: 100%;
+  height: 350px;
+  background: url("images/Maruma_Foundation_Exterior.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-shadow: 0 0 10px black;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------
+     SECTION HEADINGS
+------------------------------ */
+
+h1, h2 {
+  text-align: center;
+  margin: 20px 0;
+  color: #2a702a;
+}
+
+/* ------------------------------
+      IMAGE STYLES (ALL)
+------------------------------ */
+
+img {
+  max-width: 100%;
+  border-radius: 15px;
+  display: block;
+  margin: 20px auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* Hover effect — for ALL images */
+img:hover {
+  transform: scale(1.07) rotateZ(2deg);
+  filter: brightness(1.1);
+}
+
+/* ------------------------------
+      PROGRAM IMAGES GRID
+------------------------------ */
+
+.programs-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 20px;
+  width: 90%;
+  margin: auto;
+}
+
+/* 3D transformation */
+.programs-container img:hover {
+  transform: rotateY(10deg) scale(1.05);
+}
+
+/* ------------------------------
+         FLOAT EXAMPLE
+------------------------------ */
+
+.float-image {
+  width: 320px;
+  float: right;
+  margin: 15px;
+  border-radius: 10px;
+}
+
+/* Clear floats */
+.clearfix {
+  clear: both;
+}
+
+/* ------------------------------
+     SOCIAL MEDIA ICONS
+------------------------------ */
+
+.social-icons {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.social-icons a {
+  margin: 0 15px;
+  font-size: 24px;
+  color: #2a702a;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+  transform: scale(1.3);
+  color: #4caf50;
+}
+
+/* ------------------------------
+         CONTACT PAGE
+------------------------------ */
+
+.contact-box {
+  width: 90%;
+  max-width: 600px;
+  background: white;
+  padding: 25px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+input:focus, textarea:focus {
+  border-color: #2a702a;
+  outline: none;
+  box-shadow: 0 0 6px #4caf50;
+}
+
+button {
+  background: #2a702a;
+  color: white;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #4caf50;
+}
+
+/* ------------------------------
+          FOOTER
+------------------------------ */
+
+footer {
+  background: #2a702a;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+  position: relative;
+}
+
+footer a {
+  color: #d9ffd9;
+  margin: 0 8px;
+}
+
+footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* ------------------------------
+       RESPONSIVE DESIGN
+------------------------------ */
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .float-image {
+    float: none;
+    margin: auto;
+    display: block;
+  }
+
+  .hero {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+
+  button {
+    width: 100%;
+  }
+}
